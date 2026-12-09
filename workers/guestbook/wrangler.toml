@@ -1,0 +1,18 @@
+name = "pinwei-guestbook"
+main = "src/index.js"
+compatibility_date = "2025-11-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://hp666.cc,https://pinweiku.pages.dev"
+COOLDOWN_SECONDS = "60"
+
+# Deploy route: bind to same-origin path on hp666.cc so main site stays pure static
+# routes = [
+#   { pattern = "hp666.cc/api/guestbook*", zone_name = "hp666.cc" }
+# ]
+
+# D1 binding: run `npx wrangler d1 create pinwei-guestbook` and fill database_id
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "pinwei-guestbook"
+# database_id = "REPLACE_WITH_D1_DATABASE_ID"
