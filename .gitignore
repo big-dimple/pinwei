@@ -3,4 +3,6 @@ Thumbs.db
 node_modules/
 .wrangler/
 .dev.vars
+wrangler.deploy.toml
+wrangler.local.toml
 *.log
