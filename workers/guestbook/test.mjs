@@ -130,7 +130,7 @@ const req = (path, init = {}) => worker.fetch(new Request(`https://hp666.cc${pat
 
   const a = await req('/api/guestbook/admin');
   assert.equal(a.status, 200);
-  assert.match(await a.text(), /夜场留言簿 · 馆长审核台/);
+  assert.match(await a.text(), /留言板 · 审核后台/);
 }
 
 // 2. Origin check blocks unknown origin

@@ -24,7 +24,7 @@
     return {
       workId,
       workTitle,
-      label: workTitle ? `观《${workTitle}》` : '夜场大厅 · 首页',
+      label: workTitle ? `当前作品：${workTitle}` : '品味小宇宙 · 首页',
       context: workTitle ? `${workTitle} (${location.pathname})` : location.pathname,
     };
   }
@@ -44,14 +44,14 @@
       <div class="gb-backdrop" data-gb-close></div>
       <div class="gb-dialog">
         <div class="gb-head">
-          <span class="eyebrow"><span>GUESTBOOK</span><i>·</i><span class="cjk">夜场留言簿</span></span>
-          <h2 class="gb-title" id="gb-dialog-title">留言与荐藏</h2>
-          <p class="gb-sub">公开留言经馆长审核后展陈 · 荐藏与捉虫仅馆长可见</p>
-          <button class="gb-close" type="button" data-gb-close aria-label="关闭留言簿">×</button>
+          <span class="eyebrow"><span>GUESTBOOK</span><i>·</i><span class="cjk">留言板</span></span>
+          <h2 class="gb-title" id="gb-dialog-title">留言板</h2>
+          <p class="gb-sub">公开留言经审核后显示 · 意见反馈仅作者可见</p>
+          <button class="gb-close" type="button" data-gb-close aria-label="关闭留言板">×</button>
         </div>
         <div class="gb-tabs" role="tablist" aria-label="留言类型">
-          <button class="gb-tab" type="button" role="tab" data-gb-tab="comment" aria-selected="true">观展留言</button>
-          <button class="gb-tab" type="button" role="tab" data-gb-tab="feedback" aria-selected="false">荐藏 · 捉虫</button>
+          <button class="gb-tab" type="button" role="tab" data-gb-tab="comment" aria-selected="true">访客留言</button>
+          <button class="gb-tab" type="button" role="tab" data-gb-tab="feedback" aria-selected="false">意见反馈</button>
         </div>
         <div class="gb-body">
           <form class="gb-form" id="gb-form" novalidate>
@@ -60,14 +60,14 @@
               <span id="gb-privacy-note">审核通过后公开显示</span>
             </div>
             <div class="gb-row" id="gb-meta-row">
-              <input class="gb-input" id="gb-author" name="author" type="text" maxlength="32" placeholder="昵称（选填，默认夜场访客）" autocomplete="nickname" />
-              <input class="gb-input" id="gb-contact" name="contact" type="text" maxlength="80" placeholder="联系方式（选填，仅馆长可见）" hidden />
+              <input class="gb-input" id="gb-author" name="author" type="text" maxlength="32" placeholder="昵称（选填，默认匿名访客）" autocomplete="nickname" />
+              <input class="gb-input" id="gb-contact" name="contact" type="text" maxlength="80" placeholder="联系方式（选填，仅作者可见）" hidden />
             </div>
             <input class="gb-hp" id="gb-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
-            <textarea class="gb-textarea" id="gb-content" name="content" maxlength="${MAX_LEN}" placeholder="写下观展随想、通关体验，或想看的下一个互动实验…"></textarea>
+            <textarea class="gb-textarea" id="gb-content" name="content" maxlength="${MAX_LEN}" placeholder="写下体验感受、建议或想看的作品…"></textarea>
             <div class="gb-form-foot">
               <span class="gb-hint"><span id="gb-count">0</span> / ${MAX_LEN}</span>
-              <button class="gb-submit" id="gb-submit" type="submit">投递留言</button>
+              <button class="gb-submit" id="gb-submit" type="submit">提交留言</button>
             </div>
             <p class="gb-feedback-msg" id="gb-status" role="status"></p>
           </form>
@@ -100,10 +100,10 @@
     return `
       <article class="gb-item gb-item--welcome">
         <div class="gb-item-head">
-          <div><span class="gb-author">馆长 · 开馆寄语</span></div>
+          <div><span class="gb-author">欢迎留言</span></div>
           <span class="gb-date">OPEN 24H</span>
         </div>
-        <p class="gb-content">夜场常明，欢迎来逛。无论是某座科学实验室的通关感悟、手机触控小毛病，还是你私藏的惊艳网页作品，都可以留在这一页。</p>
+        <p class="gb-content">欢迎留下你的体验感受、建议，或推荐你喜欢的有趣网页作品。</p>
       </article>
     `;
   }
@@ -111,17 +111,17 @@
   function renderItem(m) {
     const dateStr = String(m.created_at || '').slice(0, 10);
     const replyDate = String(m.replied_at || '').slice(0, 10);
-    const workTag = m.work_title ? `<span class="gb-work-tag">观《${esc(m.work_title)}》</span>` : '';
+    const workTag = m.work_title ? `<span class="gb-work-tag">${esc(m.work_title)}</span>` : '';
     const replyHtml = m.reply
       ? `<div class="gb-reply">
-          <div class="gb-reply-head"><span>馆长回复</span>${replyDate ? `<span class="gb-date">${esc(replyDate)}</span>` : ''}</div>
+          <div class="gb-reply-head"><span>作者回复</span>${replyDate ? `<span class="gb-date">${esc(replyDate)}</span>` : ''}</div>
           <p class="gb-reply-body">${esc(m.reply)}</p>
         </div>`
       : '';
     return `
       <article class="gb-item">
         <div class="gb-item-head">
-          <div><span class="gb-author">${esc(m.author || '夜场访客')}</span>${workTag}</div>
+          <div><span class="gb-author">${esc(m.author || '匿名访客')}</span>${workTag}</div>
           <span class="gb-date">${esc(dateStr)}</span>
         </div>
         <p class="gb-content">${esc(m.content)}</p>
@@ -136,7 +136,7 @@
     const listEl = overlay.querySelector('#gb-list');
     const moreBtn = overlay.querySelector('#gb-more');
     const totalEl = overlay.querySelector('#gb-total-label');
-    if (!append) listEl.innerHTML = '<div class="gb-empty">翻开留言簿…</div>';
+    if (!append) listEl.innerHTML = '<div class="gb-empty">加载留言中…</div>';
 
     try {
       const qs = new URLSearchParams({ limit: '25' });
@@ -190,11 +190,11 @@
 
     metaRow.classList.toggle('gb-row--two', isFb);
     contactEl.hidden = !isFb;
-    privacyEl.textContent = isFb ? '仅馆长可见，绝不公开' : '审核通过后公开显示';
+    privacyEl.textContent = isFb ? '仅作者可见，绝不公开' : '审核通过后公开显示';
     contentEl.placeholder = isFb
-      ? '发现了页面 Bug、手机适配问题，或想推荐好作品入馆？直接写给馆长…'
-      : '写下观展随想、通关体验，或想看的下一个互动实验…';
-    submitEl.textContent = isFb ? '发给馆长' : '投递留言';
+      ? '发现了页面 Bug、手机适配问题，或有建议想单独发给作者…'
+      : '写下体验感受、建议或想看的作品…';
+    submitEl.textContent = isFb ? '发送反馈' : '提交留言';
     publicSec.hidden = isFb;
     statusEl.textContent = '';
     statusEl.classList.remove('is-error');
@@ -253,8 +253,8 @@
         contentEl.value = '';
         countEl.textContent = '0';
         statusEl.textContent = activeTab === 'feedback'
-          ? '已私密送达馆长，感谢你的建议与捉虫！'
-          : '投递成功！待馆长审核后就会展陈在夜场留言簿中。';
+          ? '已发送给作者，感谢反馈！'
+          : '提交成功！审核通过后就会显示在留言板中。';
       } catch (err) {
         statusEl.textContent = err?.message || '网络开小差了，请稍后再试。';
         statusEl.classList.add('is-error');

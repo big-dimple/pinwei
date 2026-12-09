@@ -4,7 +4,7 @@ export const ADMIN_HTML = `<!doctype html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>夜场留言簿 · 馆长审核台</title>
+  <title>留言板 · 审核后台</title>
   <style>
     :root {
       color-scheme: dark;
@@ -79,8 +79,8 @@ export const ADMIN_HTML = `<!doctype html>
   <div class="wrap">
     <header>
       <div>
-        <h1>夜场留言簿 · 馆长审核台</h1>
-        <div class="sub">先审后发 · 公开留言与私密荐藏捉虫分流管理</div>
+        <h1>留言板 · 审核后台</h1>
+        <div class="sub">先审后发 · 公开留言与意见反馈分流管理</div>
       </div>
       <button id="logout-btn" hidden>退出令牌</button>
     </header>
@@ -93,8 +93,8 @@ export const ADMIN_HTML = `<!doctype html>
     <div id="panel" hidden>
       <div class="tabs" id="tabs">
         <button type="button" class="tab active" data-filter="pending">待审核</button>
-        <button type="button" class="tab" data-filter="approved">已公开留言</button>
-        <button type="button" class="tab" data-filter="feedback">私密荐藏 / 捉虫</button>
+        <button type="button" class="tab" data-filter="approved">已公开</button>
+        <button type="button" class="tab" data-filter="feedback">意见反馈</button>
         <button type="button" class="tab" data-filter="archived">已归档</button>
         <button type="button" class="tab" data-filter="all">全部</button>
         <button type="button" id="refresh-btn">刷新</button>
@@ -149,10 +149,10 @@ export const ADMIN_HTML = `<!doctype html>
           const isFb = m.kind === 'feedback';
           return '<article class="card" data-id="' + m.id + '">' +
             '<div class="meta">' +
-              '<strong>' + esc(m.author || '夜场访客') + '</strong>' +
+              '<strong>' + esc(m.author || '匿名访客') + '</strong>' +
               '<span class="badge ' + esc(m.status) + '">' + esc(m.status) + '</span>' +
-              (isFb ? '<span class="badge feedback">私密荐藏/捉虫</span>' : '<span class="badge">公开留言</span>') +
-              (m.work_title ? '<span class="badge">观《' + esc(m.work_title) + '》</span>' : '') +
+              (isFb ? '<span class="badge feedback">意见反馈</span>' : '<span class="badge">访客留言</span>') +
+              (m.work_title ? '<span class="badge">' + esc(m.work_title) + '</span>' : '') +
               '<span>#' + m.id + ' · ' + esc((m.created_at || '').slice(0, 16).replace('T', ' ')) + '</span>' +
             '</div>' +
             '<div class="content">' + esc(m.content) + '</div>' +
@@ -161,7 +161,7 @@ export const ADMIN_HTML = `<!doctype html>
               (m.context ? '上下文：' + esc(m.context) : '') +
             '</div>' : '') +
             '<div class="reply-box">' +
-              '<textarea placeholder="馆长回复（留空则仅改状态）…">' + esc(m.reply || '') + '</textarea>' +
+              '<textarea placeholder="作者回复（留空则仅改状态）…">' + esc(m.reply || '') + '</textarea>' +
             '</div>' +
             '<div class="actions">' +
               (!isFb && m.status !== 'approved' ? '<button type="button" class="ok" data-act="approve">通过并公开</button>' : '') +

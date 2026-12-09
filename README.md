@@ -8,7 +8,7 @@
 
 一座夜间开放的跨门类数字策展空间：能上手的科学、玩得进去的游戏、值得凝视的视觉艺术与趁手的文档工具。
 
-[进入夜场 · hp666.cc](https://hp666.cc/) · [开源组件 `lab-kit`](./packages/lab-kit/) · [零依赖留言簿 Worker](./workers/guestbook/) · [提建议 / 荐藏](https://github.com/big-dimple/pinwei/issues)
+[进入夜场 · hp666.cc](https://hp666.cc/) · [开源组件 `lab-kit`](./packages/lab-kit/) · [零依赖留言板 Worker](./workers/guestbook/) · [反馈与建议](https://github.com/big-dimple/pinwei/issues)
 
 </div>
 
@@ -20,7 +20,7 @@ WebGL2、Web Audio 与现代浏览器已经强大到可以承载实时黑洞光�
 
 **「品味小宇宙」（`hp666.cc`）是一座 24 小时开放的夜间数字博物馆**：
 - 全部展品**免安装、零登录、点开即玩**，严守首屏零第三方追踪脚本与双端（桌面 + 手机竖屏）适配底线；
-- 本公开仓库 `big-dimple/pinwei` 开源了支撑这座展馆的**全部自有核心基建**（互动科学闯关课引擎、纯程序化 Web Audio 物理音效库、双端抽屉外壳、夜场视觉令牌与 Cloudflare Worker + D1 审核制留言簿），并如实记录每件馆藏的策展与署名来源。
+- 本公开仓库 `big-dimple/pinwei` 开源了支撑这座展馆的**全部自有核心基建**（互动科学闯关课引擎、纯程序化 Web Audio 物理音效库、双端抽屉外壳、夜场视觉令牌与 Cloudflare Worker + D1 审核制留言板），并如实记录每件馆藏的策展与署名来源。
 
 ---
 
@@ -97,14 +97,14 @@ pinwei/
 │   │   ├── lab-audio.js      # 纯程序化 Web Audio 物理音效合成器（心音/碰撞/光学/引力嗡鸣）
 │   │   ├── lab-shell.*       # 双端自适应外壳（手机竖屏自动折叠为底部半屏抽屉 + 采图模式）
 │   │   └── lab-fun.*         # 青少年向趣味探索任务卡
-│   └── night-gallery/        # 「夜场 Night Gallery」暗色博物馆设计令牌与留言簿前端弹层
+│   └── night-gallery/        # 「夜场 Night Gallery」暗色博物馆设计令牌与留言板前端弹层
 │       ├── base.css          # 墨色展墙、宣纸展签、黄铜与朱砂印章色板体系
-│       └── guestbook.*       # 按需懒加载、首屏零请求的观展留言簿弹窗组件
+│       └── guestbook.*       # 按需懒加载、首屏零请求的留言板弹窗组件
 └── workers/
-    └── guestbook/            # 零依赖 Cloudflare Worker + D1 审核制留言簿后端与暗金审核台
+    └── guestbook/            # 零依赖 Cloudflare Worker + D1 审核制留言板后端与审核后台
         ├── schema.sql        # D1 (SQLite) 表结构与索引
-        ├── src/index.js      # 公开留言 / 私密荐藏分流、Origin 白名单、蜜罐、IP 哈希限流、飞书提醒
-        ├── src/admin_html.js # 单文件馆长审核台（一键通过、馆长回复、归档、删除）
+        ├── src/index.js      # 访客留言 / 意见反馈分流、Origin 白名单、蜜罐、IP 哈希限流、飞书提醒
+        ├── src/admin_html.js # 单文件审核后台（一键通过、作者回复、归档、删除）
         └── test.mjs          # 零依赖全链路单元测试（node test.mjs）
 ```
 
@@ -120,11 +120,11 @@ pinwei/
 | **深度重制 · 闯关化** | 在经典物理/图形算法或原始原型基础上，由本馆原创编写互动闯关课、程序化 WebAudio 声景、中文化科普体系与手机竖屏交互 | [克尔旋转黑洞](https://hp666.cc/item/kerr-black-hole/)、[跳动的心脏](https://hp666.cc/item/beating-heart/)、[光学实验台](https://hp666.cc/item/spectra/)、[守灯人](https://hp666.cc/item/lightwatch/)、[莫奈治愈山谷](https://hp666.cc/item/painted-valley/) 等 |
 | **精选馆藏展陈** | 收藏自海内外开发者的优秀公开网页作品，保留原名与致谢，**源码不纳入本仓库开源范围** | [saltline · 雨港突袭](https://hp666.cc/item/cs-saltline/)、[夜路狂飙](https://hp666.cc/item/car-night-rush/) |
 
-> 如您是任何展品涉及的原始权利人并对展陈或致谢文案有任何建议，欢迎通过 [GitHub Issues](https://github.com/big-dimple/pinwei/issues) 或站内「夜场留言簿 → 荐藏 · 捉虫」联系，我们将在第一时间响应处理。
+> 如您是任何展品涉及的原始权利人并对展陈或致谢文案有任何建议，欢迎通过 [GitHub Issues](https://github.com/big-dimple/pinwei/issues) 或站内「留言板 → 意见反馈」联系，我们将在第一时间响应处理。
 
 ---
 
 ## 许可协议
 
 本仓库内全部自研代码（`packages/` 与 `workers/`）基于 [MIT License](./LICENSE) 开源。
-如果「品味小宇宙」带给你片刻惊喜，欢迎点亮右上角 **★ Star**，也欢迎在 [hp666.cc](https://hp666.cc/) 的「夜场留言簿」留下足迹或推荐你私藏的惊艳网页作品！
+如果「品味小宇宙」带给你片刻惊喜，欢迎点亮右上角 **★ Star**，也欢迎在 [hp666.cc](https://hp666.cc/) 的留言板留下你的想法！

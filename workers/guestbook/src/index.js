@@ -7,7 +7,7 @@ const MAX_CONTENT_LEN = 800;
 const MAX_WORK_ID_LEN = 48;
 const MAX_WORK_TITLE_LEN = 64;
 const MAX_CONTEXT_LEN = 200;
-const DEFAULT_AUTHOR = '夜场访客';
+const DEFAULT_AUTHOR = '匿名访客';
 
 function parseAllowedOrigins(env) {
   return String(env.ALLOWED_ORIGINS || 'https://hp666.cc')
@@ -94,8 +94,8 @@ async function hashIp(ip, salt) {
 async function notifyWebhook(env, item) {
   const url = String(env.NOTIFY_WEBHOOK_URL || '').trim();
   if (!url) return;
-  const tag = item.kind === 'feedback' ? '私密荐藏/捉虫' : '公开观展留言';
-  const workPart = item.work_title ? `（观《${item.work_title}》）` : '';
+  const tag = item.kind === 'feedback' ? '意见反馈' : '访客留言';
+  const workPart = item.work_title ? `（${item.work_title}）` : '';
   const text = `[品味小宇宙 · ${tag}]${workPart}\n访客：${item.author}${item.contact ? ` | 联系：${item.contact}` : ''}\n内容：${item.content}`;
   try {
     await fetch(url, {
@@ -297,7 +297,7 @@ export default {
             return json({ error: 'Invalid status' }, 400, cors);
           }
           if (existing.kind === 'feedback' && nextStatus === 'approved') {
-            return json({ error: '私密荐藏/捉虫禁止设为公开状态' }, 400, cors);
+            return json({ error: '私密意见反馈禁止设为公开状态' }, 400, cors);
           }
 
           const hasReplyField = Object.prototype.hasOwnProperty.call(body, 'reply');
